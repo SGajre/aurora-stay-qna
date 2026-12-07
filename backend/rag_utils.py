@@ -1,7 +1,8 @@
 
 from langchain_openai import ChatOpenAI
 import os
-
+OPENAI_API_KEY = "gl-U2FsdGVkX18F/HdwQFLvofEYAQGPFGCxoDbF/8pKl0unEsaowyN0XNReG+LOYf5m"
+OPENAI_API_BASE= "https://aibe.mygreatlearning.com/openai/v1"
 # Retrieve the top-k relevant chunks from the vector store
 def retrieve(query: str, k: int = 2,vectorstore=None) -> list[str]:
     results = vectorstore.similarity_search(query, k=k)
@@ -59,8 +60,8 @@ def rag(
         temperature=temperature,
         top_p=top_p,
         max_tokens=max_tokens,
-        openai_api_key=os.getenv('OPENAI_API_KEY'),
-        openai_api_base=os.getenv('OPENAI_API_BASE')
+        openai_api_key=OPENAI_API_KEY,
+        openai_api_base=OPENAI_API_BASE
     )
 
     # Retrieve relevant chunks
